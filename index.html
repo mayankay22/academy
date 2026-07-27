@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Genius Prompts Academy</title>
+  <!-- FontAwesome for icons -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+  <style>
+    /* ----- COLOR SCHEME ----- */
+    :root {
+      --dark-red: #d32600;
+      --black: #000000;
+      --white: #ffffff;
+      --orange: #e57630;
+      --dark-gray-3: #2d2d2d;
+      --dark-gray-1: #1a1a1a;
+      --light-gray-2: #d4d4d4;
+      --cream: #f9ede5;
+      --off-white: #f7f7f7;
+
+      --bg-main: var(--off-white);
+      --bg-card: var(--white);
+      --text-dark: var(--dark-gray-1);
+      --text-muted: #3a3a3a;
+      --primary: var(--dark-red);
+      --primary-light: var(--orange);
+      --accent: var(--orange);
+      --border-color: var(--light-gray-2);
+      --code-bg: var(--cream);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background-image: linear-gradient(var(--border-color) 1px, transparent 1px),
+                        linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at top, black, transparent 70%);
+      -webkit-mask-image: radial-gradient(ellipse at top, black, transparent 70%);
+      opacity: 0.35;
+    }
+
+    /* HEADER */
+    header {
+      padding: 1.5rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(247, 247, 247, 0.85);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark-red);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .logo i {
+      color: var(--dark-red);
+    }
+    .logo .brand-main {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.1;
+    }
+    .logo .brand-main .genius-line {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark-red);
+    }
+    .logo .brand-main .academy-line {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark-red);
+      margin-top: -0.1rem;
+      letter-spacing: 0.3px;
+    }
+    .logo .cursor {
+      font-family: 'Courier New', Courier, monospace;
+      font-weight: bold;
+      background: var(--cream);
+      padding: 0.1rem 0.5rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      color: var(--dark-red);
+      border: 1px solid var(--border-color);
+      margin-left: 0.2rem;
+    }
+
+    .badge {
+      background: var(--cream);
+      border: 1px solid var(--orange);
+      color: var(--dark-red);
+      padding: 0.35rem 0.9rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    /* MAIN */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      max-width: 950px;
+      margin: 0 auto;
+    }
+
+    .target-audience {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 3.6rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--dark-gray-1);
+      letter-spacing: -1px;
+    }
+    h1 .highlight {
+      color: var(--dark-red);
+    }
+
+    .subtitle {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 700px;
+      line-height: 1.6;
+    }
+
+    /* COUNTDOWN */
+    .countdown {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    .countdown-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.9rem 1rem;
+      border-radius: 14px;
+      min-width: 80px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .countdown-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--dark-red);
+      font-family: monospace;
+    }
+    .countdown-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    /* FORM */
+    .form-container {
+      width: 100%;
+      max-width: 550px;
+      background: var(--bg-card);
+      border: 2px solid var(--border-color);
+      padding: 0.4rem;
+      border-radius: 14px;
+      display: flex;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02);
+      transition: all 0.2s;
+      margin-bottom: 1.2rem;
+    }
+    .form-container:focus-within {
+      border-color: var(--dark-red);
+      box-shadow: 0 8px 20px rgba(211, 38, 0, 0.08);
+    }
+    input[type="email"] {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      padding: 0 1rem;
+      color: var(--text-dark);
+      font-size: 1rem;
+    }
+    input[type="email"]::placeholder {
+      color: #8a8a8a;
+    }
+    button {
+      background: var(--dark-red);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+    }
+    button:hover {
+      background: #b01f00;
+    }
+
+    .form-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--cream);
+      padding: 0.5rem 1.2rem;
+      border-radius: 40px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 1.5rem;
+    }
+    .form-note i {
+      color: var(--dark-red);
+    }
+
+    /* FEATURES */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+      width: 100%;
+      max-width: 950px;
+      margin-top: 3rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      text-align: left;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 24px -6px rgba(0,0,0,0.06);
+      border-color: var(--orange);
+    }
+    .feature-icon {
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      color: var(--dark-red);
+      background: var(--cream);
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+    .feature-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--dark-gray-1);
+    }
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* PITCH SECTION */
+    .pitch-section {
+      margin-top: 3.5rem;
+      width: 100%;
+      background: var(--cream);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      border: 1px solid var(--border-color);
+      text-align: left;
+    }
+    .pitch-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem 3rem;
+    }
+    .pitch-grid h4 {
+      font-size: 1.1rem;
+      color: var(--dark-red);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .pitch-grid ul {
+      list-style: none;
+      padding: 0;
+    }
+    .pitch-grid li {
+      padding: 0.3rem 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+    .pitch-grid li i {
+      color: var(--dark-red);
+      width: 18px;
+      font-size: 0.8rem;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1rem;
+      margin-top: 0.5rem;
+    }
+    .pill-list span {
+      background: var(--white);
+      border: 1px solid var(--border-color);
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      color: var(--dark-gray-3);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 1.8rem;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--white);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.4rem; }
+      .features { grid-template-columns: 1fr; }
+      .pitch-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+      .form-container {
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 0;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+      }
+      input[type="email"] {
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        padding: 1rem;
+        border-radius: 12px;
+        width: 100%;
+      }
+      button {
+        width: 100%;
+        padding: 1rem;
+        border-radius: 12px;
+      }
+      .countdown-item {
+        min-width: 65px;
+        padding: 0.6rem 0.5rem;
+      }
+      .countdown-number {
+        font-size: 1.5rem;
+      }
+      .logo .brand-main .genius-line {
+        font-size: 1.3rem;
+      }
+      .logo .brand-main .academy-line {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <div class="brand-main">
+        <span class="genius-line">Genius Prompts</span>
+        <span class="academy-line">Academy</span>
+      </div>
+      <span class="cursor">&gt;_</span>
+    </div>
+    <div class="badge">🎓 Batches Starting from September</div>
+  </header>
+
+  <main>
+    <div class="target-audience">Grades 8 – 12 · Future-Ready</div>
+    <h1>
+      AI Foundations for <br><span class="highlight">Young Minds</span>
+    </h1>
+    <p class="subtitle">
+      Foster and nurture essential AI skills. Drive impact with a structured, easily digestible curriculum so you can be confident in the AI era, not afraid of the future.
+    </p>
+
+    <!-- Countdown -->
+    <div class="countdown">
+      <div class="countdown-item"><span class="countdown-number" id="days">00</span><span class="countdown-label">Days</span></div>
+      <div class="countdown-item"><span class="countdown-number" id="hours">00</span><span class="countdown-label">Hours</span></div>
+      <div class="countdown-item"><span class="countdown-number" id="minutes">00</span><span class="countdown-label">Mins</span></div>
+      <div class="countdown-item"><span class="countdown-number" id="seconds">00</span><span class="countdown-label">Secs</span></div>
+    </div>
+
+    <!-- Waitlist -->
+    <form class="form-container" onsubmit="handleSubscribe(event)">
+      <input type="email" id="emailInput" placeholder="Enter parent or student email..." required>
+      <button type="submit">Secure Early Access</button>
+    </form>
+    <div class="form-note">
+      <i class="fa-solid fa-sparkles"></i>
+      <span>Join the waitlist</span>
+    </div>
+
+    <!-- Program Highlights -->
+    <div class="features">
+      <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-layer-group"></i></div><h3>Interactive Sessions</h3><p>Structured format, easily digestible from foundations to real-world projects.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div><h3>Learning Tracker</h3><p>Monitor progress and celebrate milestones with our personalized tracker.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-book-open"></i></div><h3>Companion Guide</h3><p>Rich, curated materials to augment learning beyond the sessions.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-certificate"></i></div><h3>Digital Certificate</h3><p>Earn a Digital Certificate to showcase your achievement.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fa-solid fa-people-group"></i></div><h3>Success Program</h3><p>Dedicated program coordinators to manage the program end to end.</p></div>
+      <div class="feature-card"><div class="feature-icon"><i class="fa-regular fa-clock"></i></div><h3>12-Month Access</h3><p>Full 12-month access to all updated course materials & prompt libraries. Revisit and reinforce at your own pace.</p></div>
+    </div>
+
+    <!-- Pitch Section -->
+    <div class="pitch-section">
+      <div style="text-align:center; margin-bottom: 1.2rem;">
+        <span style="background: var(--dark-red); color: white; padding: 0.2rem 1.5rem; border-radius: 40px; font-weight: 600; font-size: 0.9rem;">What you get</span>
+      </div>
+      <div class="pitch-grid">
+        <div>
+          <h4><i class="fa-regular fa-compass"></i> Build a strong foundation</h4>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Understand how AI is shaping the world</li>
+            <li><i class="fa-solid fa-check"></i> Career Exploration Roadmap, endless possibilities</li>
+            <li><i class="fa-solid fa-check"></i> Learn how to stay relevant in the age of AI</li>
+          </ul>
+          <div style="margin-top: 1.2rem;">
+            <h4><i class="fa-regular fa-lightbulb"></i> Be confident · not afraid</h4>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Have AI-ready skills, be more productive</li>
+              <li><i class="fa-solid fa-check"></i> Understand where AI works and when to use it</li>
+              <li><i class="fa-solid fa-check"></i> Maintain critical thinking, avoid information overload</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h4><i class="fa-regular fa-message"></i> Intelligent conversations</h4>
+          <ul>
+            <li><i class="fa-solid fa-check"></i> Foster and nurture meaningful direction</li>
+            <li><i class="fa-solid fa-check"></i> Drive impact with structured, easily digestible content</li>
+            <li><i class="fa-solid fa-check"></i> Augment learning, don’t just use AI, command it</li>
+          </ul>
+          <div style="margin-top: 1.2rem;">
+            <h4><i class="fa-regular fa-star"></i> Essential skills · endless possibilities</h4>
+            <ul>
+              <li><i class="fa-solid fa-check"></i> Build essential skills to not be left behind</li>
+              <li><i class="fa-solid fa-check"></i> Critical thinking & ethics, spot bias, fact-check</li>
+              <li><i class="fa-solid fa-check"></i> Co-create with AI, maintain your unique voice</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 1.5rem; border-top: 1px solid var(--border-color); padding-top: 1.2rem; font-weight: 500; color: var(--dark-gray-3);">
+        <i class="fa-regular fa-gem" style="color: var(--dark-red);"></i> 
+        Be confident in the AI era. Drive impact. Don’t just survive, thrive.
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Genius Prompts Academy · Empowering tomorrow's innovators. All rights reserved.
+  </footer>
+
+  <script>
+    // Launch: September 2, 2026 (Wednesday) at 00:00 India time (UTC+5:30)
+    const launchDate = new Date('2026-09-02T00:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = launchDate - now;
+
+      if (distance <= 0) {
+        document.querySelector(".countdown").innerHTML = "<h3 style='color:var(--dark-red);'>🌟 Now Enrolling!</h3>";
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, '0');
+      document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    function handleSubscribe(e) {
+      e.preventDefault();
+      const email = document.getElementById("emailInput").value;
+      alert(`✅ Welcome! ${email} is registered for early access. We'll keep you posted!`);
+      document.getElementById("emailInput").value = '';
+    }
+  </script>
+</body>
+</html>
